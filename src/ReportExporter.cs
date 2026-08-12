@@ -16,7 +16,7 @@ public class ReportExporter
             ? [new ReportRow(Quantity: 1, UnitPrice: 32m)]
             : Array.Empty<ReportRow>();
 
-    private static decimal CalcSubtotal(IReadOnlyList<ReportRow> rows)
+    internal static decimal CalcSubtotal(IReadOnlyList<ReportRow> rows)
     {
         decimal sum = 0m;
         foreach (var r in rows)
