@@ -16,7 +16,7 @@ public class ReportExporter
 
     private IReadOnlyList<ReportRow> LoadRows(int month)
         => month == 5
-            ? [new ReportRow(Quantity: 1, UnitPrice: 32m)]
+            ? [new ReportRow(Quantity: 1, UnitPrice: 31.1m)]
             : Array.Empty<ReportRow>();
 
     private static decimal CalcSubtotal(IReadOnlyList<ReportRow> rows)
