@@ -2,13 +2,16 @@ namespace src;
 
 public class ReportExporter
 {
+    private readonly IPdfWriter _pdf;
+    public ReportExporter(IPdfWriter pdf) => _pdf = pdf;
+
     public byte[] Export(int month)
     {
-        var pdf = new NewtonPdfDocument(); // 第三方套件
+        _pdf.Initialize();
         var rows = LoadRows(month);
         var subtotal = CalcSubtotal(rows);
-        pdf.AddTable(rows, subtotal);
-        return pdf.Render();
+        _pdf.AddTable(rows, subtotal);
+        return _pdf.Render();
     }
 
     private IReadOnlyList<ReportRow> LoadRows(int month)
