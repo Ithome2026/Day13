@@ -32,6 +32,7 @@ public class Program()
 {
     public static void Main()
     {
+        var exporter = new ReportExporter(PdfRendering);
     }
     
     private static byte[] PdfRendering(IReadOnlyList<ReportRow> rows, decimal subtotal)
